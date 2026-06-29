@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArtCeramica - дизайнерская плитка и керамогранит</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="ArtCeramica">
+        <span class="brand-mark"></span>
+        <span>ArtCeramica</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#collections">Коллекции</a>
+        <a href="#about">О проекте</a>
+      </nav>
+      <button class="cart-button" id="cartOpen" type="button" aria-label="Открыть корзину">
+        <span>Корзина</span>
+        <strong id="cartCount">0</strong>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-media" aria-hidden="true">
+          <img src="assets/products/marble-white.jpg" alt="" />
+          <img src="assets/products/green-onyx.jpg" alt="" />
+          <img src="assets/products/terra-rose.jpg" alt="" />
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Интернет-магазин дизайнерской плитки</p>
+          <h1>ArtCeramica</h1>
+          <p>
+            Подбор плитки и керамогранита по стилю, назначению, формату и поверхности.
+            Каталог, корзина и оформление заявки в одном удобном веб-приложении.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#catalog">Перейти в каталог</a>
+            <button class="secondary-btn" id="scrollPopular" type="button">Популярные коллекции</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Преимущества">
+        <div><strong>128</strong><span>товаров в каталоге</span></div>
+        <div><strong>12+</strong><span>параметров подбора</span></div>
+        <div><strong>24/7</strong><span>цифровая витрина</span></div>
+        <div><strong>0</strong><span>лишних шагов до заявки</span></div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div class="section-heading">
+          <p class="eyebrow">Каталог</p>
+          <h2>Плитка и керамогранит</h2>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="filters" aria-label="Фильтры каталога">
+            <div class="filter-header">
+              <h3>Фильтры</h3>
+              <button class="link-btn" id="resetFilters" type="button">Сбросить</button>
+            </div>
+
+            <label class="field">
+              <span>Поиск</span>
+              <input id="searchInput" type="search" placeholder="Название, коллекция, артикул" />
+            </label>
+
+            <label class="field">
+              <span>Категория</span>
+              <select id="categoryFilter">
+                <option value="">Все категории</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Поверхность</span>
+              <select id="surfaceFilter">
+                <option value="">Любая поверхность</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Цвет</span>
+              <select id="colorFilter">
+                <option value="">Любой цвет</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Максимальная цена, руб./м²</span>
+              <input id="priceRange" type="range" min="2000" max="8000" step="100" value="8000" />
+              <output id="priceOutput">до 8 000</output>
+            </label>
+
+            <label class="check-field">
+              <input id="stockOnly" type="checkbox" />
+              <span>Только в наличии</span>
+            </label>
+          </aside>
+
+          <div class="catalog-content">
+            <div class="catalog-toolbar">
+              <p id="resultSummary">Найдено товаров: 0</p>
+              <label>
+                <span>Сортировка</span>
+                <select id="sortSelect">
+                  <option value="popular">Сначала популярные</option>
+                  <option value="priceAsc">Цена по возрастанию</option>
+                  <option value="priceDesc">Цена по убыванию</option>
+                  <option value="name">По названию</option>
+                </select>
+              </label>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="collections" id="collections">
+        <div class="section-heading">
+          <p class="eyebrow">Подборки</p>
+          <h2>Коллекции для разных задач</h2>
+        </div>
+        <div class="collection-grid">
+          <article>
+            <img src="assets/products/travertine-sand.jpg" alt="Плитка в песочном оттенке" />
+            <div>
+              <h3>Спокойная классика</h3>
+              <p>Бежевые и травертиновые фактуры для ванных комнат, кухонь и мягких интерьеров.</p>
+            </div>
+          </article>
+          <article>
+            <img src="assets/products/stone-grey.jpg" alt="Серый керамогранит под камень" />
+            <div>
+              <h3>Городской камень</h3>
+              <p>Матовый керамогранит для прихожих, коммерческих помещений и минималистичных проектов.</p>
+            </div>
+          </article>
+          <article>
+            <img src="assets/products/green-onyx.jpg" alt="Зеленый оникс" />
+            <div>
+              <h3>Акцентные решения</h3>
+              <p>Выразительные коллекции для дизайнерских стен, ниш, санузлов и декоративных зон.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div>
+          <p class="eyebrow">Проектная логика</p>
+          <h2>Что делает веб-приложение</h2>
+        </div>
+        <div class="about-grid">
+          <article>
+            <h3>Покупатель</h3>
+            <p>Ищет товары, применяет фильтры, изучает карточку, добавляет позиции в корзину и отправляет заявку.</p>
+          </article>
+          <article>
+            <h3>Менеджер</h3>
+            <p>Получает структурированный заказ: контакты, адрес, состав корзины и комментарий клиента.</p>
+          </article>
+          <article>
+            <h3>Администратор</h3>
+            <p>Редактирует ассортимент, меняет наличие и анализирует поступившие заявки прямо в браузере.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="modal" id="productDialog">
+      <div class="modal-shell product-modal">
+        <button class="icon-btn close-dialog" type="button" aria-label="Закрыть">x</button>
+        <div id="productDetails"></div>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="cartDialog">
+      <div class="modal-shell cart-modal">
+        <button class="icon-btn close-dialog" type="button" aria-label="Закрыть">x</button>
+        <h2>Корзина</h2>
+        <div id="cartItems"></div>
+        <div class="cart-total">
+          <span>Итого</span>
+          <strong id="cartTotal">0 руб.</strong>
+        </div>
+        <form id="orderForm" class="order-form">
+          <h3>Оформление заявки</h3>
+          <div class="form-grid">
+            <label>Имя<input name="name" required placeholder="Иван" /></label>
+            <label>Телефон<input name="phone" required placeholder="+7 900 000-00-00" /></label>
+            <label>Email<input name="email" type="email" placeholder="mail@example.ru" /></label>
+            <label>Город<input name="city" required placeholder="Москва" /></label>
+          </div>
+          <label>Комментарий<textarea name="comment" rows="3" placeholder="Площадь помещения, сроки, пожелания"></textarea></label>
+          <button class="primary-btn" type="submit">Отправить заявку</button>
+          <p class="form-note" id="orderMessage" role="status"></p>
+        </form>
+      </div>
+    </dialog>
+
+    <template id="productCardTemplate">
+      <article class="product-card">
+        <button class="image-button" type="button">
+          <img alt="" />
+        </button>
+        <div class="product-info">
+          <p class="product-meta"></p>
+          <h3></h3>
+          <p class="product-description"></p>
+          <div class="product-footer">
+            <strong></strong>
+            <button class="small-btn" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="catalog-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
